@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KalaMitra AI | Artisan Marketplace</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f7f3;color:#263b30}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:bold}
+.primary{background:#176b45;color:white}
+.secondary{background:#e7f2e9;color:#176b45}
+.danger{background:#fff0ee;color:#c04435}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d9e3dc;border-radius:8px;background:white}
+textarea{min-height:85px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:225px;background:#123d2b;color:white;padding:22px 15px;flex-shrink:0}
+.logo{font-size:23px;margin:8px}
+.logo-sub{color:#b7d3c1;font-size:12px;margin:8px 8px 30px}
+.nav{padding:13px;margin:5px 0;border-radius:8px;cursor:pointer}
+.nav:hover,.nav.active{background:#28764e}
+.main{padding:25px;flex:1;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.topbar select{width:auto}
+.page{display:none}.page.active{display:block}
+.panel,.stat{background:white;padding:19px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #00000008}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
+.stat p{color:#7b897f;font-size:13px;margin:9px 0}
+.stat h2{color:#176b45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:white;border:1px solid #e4ebe5;border-radius:12px;overflow:hidden}
+.photo{height:190px;background:#e9f1eb}
+.photo img{width:100%;height:100%;object-fit:cover}
+.cardbody{padding:14px}
+.card h3{margin:9px 0}
+.tag{background:#e8f3eb;color:#176b45;padding:5px 9px;border-radius:20px;font-size:12px}
+.price{font-size:19px;font-weight:bold;color:#176b45;margin:10px 0}
+.muted{font-size:13px;color:#7b897f;line-height:1.6}
+.actions{display:flex;gap:7px;margin-top:12px}
+.actions button{flex:1}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+.toolbar{display:flex;gap:10px;margin:15px 0;flex-wrap:wrap}
+.toolbar>*{flex:1;min-width:130px}
+.preview{width:100%;max-height:220px;object-fit:contain;display:none;margin-top:10px}
+.notice,.success{padding:12px;border-radius:8px;margin:12px 0;font-size:13px}
+.notice{background:#fff5db}.success{background:#e8f3eb;color:#176b45}
+.pricebox{background:#e8f3eb;padding:14px;border-radius:8px;color:#176b45;line-height:1.8}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{padding:14px;background:#f3f7f3;border-radius:8px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modalbox{background:white;padding:22px;border-radius:12px;width:100%;max-width:500px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:11px;border-bottom:1px solid #eee;font-size:13px}
+@media(max-width:850px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){
+.app{display:block}.sidebar{width:100%}.main{padding:14px}
+.formgrid{grid-template-columns:1fr}.full{grid-column:auto}
+.steps{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<h2 class="logo">🌿 KalaMitra</h2>
+<p class="logo-sub">Artisan Connect AI</p>
+<div class="nav active" data-page="dashboard" data-en="▦ Dashboard" data-hi="▦ डैशबोर्ड" data-gu="▦ ડેશબોર્ડ">▦ Dashboard</div>
+<div class="nav" data-page="create" data-en="📸 Create Listing" data-hi="📸 उत्पाद जोड़ें" data-gu="📸 ઉત્પાદન ઉમેરો">📸 Create Listing</div>
+<div class="nav" data-page="products" data-en="📦 My Products" data-hi="📦 मेरे उत्पाद" data-gu="📦 મારા ઉત્પાદનો">📦 My Products</div>
+<div class="nav" data-page="market" data-en="🛍 Marketplace" data-hi="🛍 बाज़ार" data-gu="🛍 બજાર">🛍 Marketplace</div>
+<div class="nav" data-page="enquiries" data-en="💬 Enquiries" data-hi="💬 पूछताछ" data-gu="💬 પૂછપરછ">💬 Enquiries</div>
+<div class="nav" data-page="profile" data-en="👤 Artisan Profile" data-hi="👤 कारीगर प्रोफाइल" data-gu="👤 કારીગર પ્રોફાઇલ">👤 Artisan Profile</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><h2 id="heading">Dashboard</h2><p class="muted" id="welcome">Welcome to KalaMitra AI</p></div>
+<div style="display:flex;gap:8px">
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+<option value="gu">ગુજરાતી</option>
+</select>
+<button class="primary" onclick="showPage('create')">+ Add Product</button>
+</div>
+</header>
+
+<section class="page active" id="dashboard">
+<div class="stats">
+<div class="stat">📦<p id="s1">Total Products</p><h2 id="total">0</h2></div>
+<div class="stat">💬<p id="s2">Buyer Enquiries</p><h2 id="enquiryTotal">0</h2></div>
+<div class="stat">💰<p id="s3">Potential Sales Value</p><h2 id="value">₹0</h2></div>
+<div class="stat">✅<p id="s4">Approved Listings</p><h2 id="approved">0</h2></div>
+</div>
+<div class="panel">
+<h3 id="welcomeTitle">Welcome to KalaMitra AI</h3><br>
+<p class="muted">Connect your handmade products with customers using AI-assisted cataloging and digital marketplace features.</p><br>
+<div class="steps">
+<div class="step">📸<b> Capture</b><br>Upload product photo.</div>
+<div class="step">🎤<b> Speak</b><br>Describe your product.</div>
+<div class="step">✨<b> Generate</b><br>Create product catalog.</div>
+<div class="step">💰<b> Publish</b><br>Connect with buyers.</div>
+</div>
+</div>
+<div class="panel"><h3>Featured Handmade Products</h3><br><div class="grid" id="featured"></div></div>
+</section>
+
+<section class="page" id="create">
+<div class="panel">
+<h3>✨ AI Smart Product Catalog</h3>
+<p class="muted">Upload a photo, add details and create your digital product listing.</p>
+<div class="notice">AI description and price suggestions are demo features. Review the details before publishing.</div>
+<form id="productForm">
+<div class="formgrid">
+<div class="field full">
+<label>Product Image</label>
+<input type="file" id="imageFile" accept="image/*">
+<img id="preview" class="preview" alt="Product preview">
+<p class="muted">Choose a photo from your computer. JPG, PNG and WebP supported.</p>
+</div>
+<div class="field"><label>Product Name *</label><input id="name" required placeholder="Handmade Gujarati Saree"></div>
+<div class="field"><label>Category</label><select id="category"><option>Textiles</option><option>Handicrafts</option><option>Jewellery</option><option>Pottery</option><option>Paintings</option><option>Other</option></select></div>
+<div class="field"><label>Material</label><input id="material" placeholder="Cotton, silk, cloth..."></div>
+<div class="field"><label>Artisan Name</label><input id="artisan" placeholder="Your name"></div>
+<div class="field"><label>Location</label><input id="location" placeholder="Village, Gujarat"></div>
+<div class="field"><label>Available Stock</label><input id="stock" type="number" min="0" value="10"></div>
+<div class="field full">
+<label>Voice Description</label>
+<textarea id="voiceText" placeholder="Describe your product..."></textarea>
+<div style="display:flex;gap:8px;margin-top:8px">
+<button type="button" class="secondary" onclick="startVoice()">🎤 Speak</button>
+<select id="voiceLanguage"><option value="gu-IN">Gujarati</option><option value="hi-IN">Hindi</option><option value="en-IN">English</option></select>
+</div>
+</div>
+<div class="field full"><label>Product Description</label><textarea id="description" placeholder="Product details..."></textarea><button type="button" class="secondary" onclick="generateDescription()" style="margin-top:8px">✨ Generate Description</button></div>
+<div class="field"><label>Listing Language</label><select id="listingLanguage"><option value="en">English</option><option value="hi">Hindi</option><option value="gu">Gujarati</option></select></div>
+<div class="field"><label>Product Tags</label><input id="tags" placeholder="Handmade, Traditional"></div>
+<div class="field"><label>Production Cost (₹) *</label><input id="cost" type="number" min="1" required oninput="calculatePrice()"></div>
+<div class="field"><label>Selling Price (₹)</label><input id="price" type="number" min="1" oninput="calculatePrice()"></div>
+<div class="field full"><div class="pricebox" id="priceInfo">Enter production cost to see a suggested selling price.</div></div>
+<div class="field full"><label><input type="checkbox" id="approve" style="width:auto"> I have checked and approved this listing.</label></div>
+</div>
+<button class="primary" type="submit">✅ Save and Publish</button>
+<button class="secondary" type="button" onclick="resetForm()">Clear Form</button>
+<div id="formMessage"></div>
+</form>
+</div>
+</section>
+
+<section class="page" id="products">
+<div class="panel">
+<h3>📦 My Products</h3>
+<div class="toolbar"><input id="mySearch" placeholder="Search products..." oninput="renderProducts()"><select id="myCategory" onchange="renderProducts()"><option value="">All Categories</option><option>Textiles</option><option>Handicrafts</option><option>Jewellery</option><option>Pottery</option><option>Paintings</option></select></div>
+<div class="grid" id="myGrid"></div>
+</div>
+</section>
+
+<section class="page" id="market">
+<div class="panel">
+<h3>🛍 Digital Marketplace</h3>
+<p class="muted">Explore handmade products and contact artisans.</p>
+<div class="toolbar"><input id="marketSearch" placeholder="Search products..." oninput="renderMarket()"><select id="marketCategory" onchange="renderMarket()"><option value="">All Categories</option><option>Textiles</option><option>Handicrafts</option><option>Jewellery</option><option>Pottery</option><option>Paintings</option></select><select id="sort" onchange="renderMarket()"><option value="">Featured</option><option value="low">Price Low to High</option><option value="high">Price High to Low</option></select></div>
+<div class="grid" id="marketGrid"></div>
+</div>
+</section>
+
+<section class="page" id="enquiries">
+<div class="panel"><h3>💬 Buyer Enquiries</h3><br><div style="overflow:auto"><table><thead><tr><th>Buyer</th><th>Product</th><th>Message</th><th>Date</th></tr></thead><tbody id="enquiryRows"></tbody></table></div><p id="noEnquiries" class="muted">No enquiries yet.</p></div>
+</section>
+
+<section class="page" id="profile">
+<div class="panel">
+<h3>👤 Artisan Profile</h3><br>
+<form id="profileForm">
+<div class="field"><label>Artisan Name</label><input id="profileName" required></div>
+<div class="field"><label>Contact Number</label><input id="profilePhone"></div>
+<div class="field"><label>Village / City</label><input id="profileLocation"></div>
+<div class="field"><label>Craft Type</label><input id="profileCraft"></div>
+<button class="primary">Save Profile</button>
+<div id="profileMessage"></div>
+</form>
+</div>
+</section>
+</main>
+</div>
+
+<div class="modal" id="enquiryModal">
+<div class="modalbox">
+<h3>Send Buyer Enquiry</h3><br>
+<form id="enquiryForm">
+<input type="hidden" id="enquiryId">
+<div class="field"><label>Your Name</label><input id="buyerName" required></div>
+<div class="field"><label>Contact</label><input id="buyerContact" required></div>
+<div class="field"><label>Message</label><textarea id="buyerMessage" required></textarea></div>
+<button class="primary">Send Enquiry</button>
+<button type="button" class="secondary" onclick="closeEnquiry()">Cancel</button>
+</form>
+</div>
+</div>
+
+<script>
+const initialProducts=[
+{id:1,name:"Handmade Gujarati Saree",category:"Textiles",material:"Cotton",artisan:"Local Artisan",location:"Gujarat",cost:1800,price:2400,stock:10,image:"HandmadeGujaratiSaree.png",description:"Traditional handmade Gujarati saree with beautiful embroidery and Indian craftsmanship.",tags:"Saree, Gujarati, Handmade",approved:true},
+{id:2,name:"Embroidery Handbag",category:"Handicrafts",material:"Embroidered Cloth",artisan:"Local Artisan",location:"Gujarat",cost:600,price:850,stock:15,image:"Embroideryhandbag.png",description:"Beautiful handmade embroidery handbag created by skilled local artisans.",tags:"Handbag, Embroidery, Handmade",approved:true}
+];
+
+function getData(key,def){try{return JSON.parse(localStorage.getItem(key))??def}catch(e){return def}}
+let products=getData("km_products",initialProducts);
+let enquiries=getData("km_enquiries",[]);
+let profile=getData("km_profile",{});
+let editingId=null,uploadedImage="";
+
+function saveData(){
+try{
+localStorage.setItem("km_products",JSON.stringify(products));
+localStorage.setItem("km_enquiries",JSON.stringify(enquiries));
+localStorage.setItem("km_profile",JSON.stringify(profile));
+}catch(e){alert("Browser storage full. Please use smaller images or remove old products.");}
+}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelector('[data-page="'+id+'"]').classList.add("active");
+document.getElementById("heading").textContent=document.querySelector('[data-page="'+id+'"]').textContent.trim();
+renderAll();
+}
+document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>showPage(n.dataset.page));
+
+function productCard(p,buyer=false){
+let image=safe(p.image||"");
+return `<div class="card">
+<div class="photo"><img src="${image}" alt="${safe(p.name)}" onerror="this.onerror=null;this.src='https://placehold.co/600x400/e9f1eb/176b45?text=Handmade+Product'"></div>
+<div class="cardbody">
+<span class="tag">${safe(p.category)}</span>
+<h3>${safe(p.name)}</h3>
+<p class="muted">${safe(p.material)} · ${safe(p.location)}</p>
+<div class="price">${money(p.price)}</div>
+<p class="muted">Stock: ${Number(p.stock||0)}</p>
+<p class="muted">${safe(p.description)}</p>
+${buyer?`<button class="primary" style="width:100%;margin-top:12px" onclick="openEnquiry(${p.id})">💬 Enquire Now</button>`:
+`<div class="actions"><button class="secondary" onclick="editProduct(${p.id})">Edit</button><button class="danger" onclick="deleteProduct(${p.id})">Delete</button></div><br><span class="tag">${p.approved?"Approved":"Draft"}</span>`}
+</div></div>`;
+}
+
+function renderDashboard(){
+document.getElementById("total").textContent=products.length;
+document.getElementById("enquiryTotal").textContent=enquiries.length;
+document.getElementById("value").textContent=money(products.reduce((a,p)=>a+p.price*p.stock,0));
+document.getElementById("approved").textContent=products.filter(p=>p.approved).length;
+document.getElementById("featured").innerHTML=products.slice(0,4).map(p=>productCard(p)).join("")||"No products yet";
+}
+function renderProducts(){
+let q=document.getElementById("mySearch").value.toLowerCase(),cat=document.getElementById("myCategory").value;
+let list=products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(q)&&(!cat||p.category===cat));
+document.getElementById("myGrid").innerHTML=list.map(p=>productCard(p)).join("")||"No products found";
+}
+function renderMarket(){
+let q=document.getElementById("marketSearch").value.toLowerCase(),cat=document.getElementById("marketCategory").value;
+let list=products.filter(p=>p.approved&&(p.name+" "+p.category+" "+p.tags).toLowerCase().includes(q)&&(!cat||p.category===cat));
+let sort=document.getElementById("sort").value;
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+document.getElementById("marketGrid").innerHTML=list.map(p=>productCard(p,true)).join("")||"No products found";
+}
+function renderEnquiries(){
+document.getElementById("enquiryRows").innerHTML=enquiries.map(e=>`<tr><td>${safe(e.buyer)}</td><td>${safe(e.product)}</td><td>${safe(e.message)}</td><td>${safe(e.date)}</td></tr>`).join("");
+document.getElementById("noEnquiries").style.display=enquiries.length?"none":"block";
+}
+function renderAll(){renderDashboard();renderProducts();renderMarket();renderEnquiries()}
+
+// IMAGE UPLOAD: compress image before saving to reduce storage use
+document.getElementById("imageFile").addEventListener("change",function(){
+let file=this.files[0];if(!file)return;
+if(!file.type.startsWith("image/")){alert("Please select an image.");return}
+if(file.size>10*1024*1024){alert("Please choose an image smaller than 10 MB.");this.value="";return}
+let reader=new FileReader();
+reader.onload=e=>{
+let img=new Image();
+img.onload=()=>{
+let canvas=document.createElement("canvas");
+let scale=Math.min(1,1200/img.width,1200/img.height);
+canvas.width=img.width*scale;canvas.height=img.height*scale;
+canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+uploadedImage=canvas.toDataURL("image/jpeg",0.75);
+let preview=document.getElementById("preview");preview.src=uploadedImage;preview.style.display="block";
+};
+img.onerror=()=>alert("Could not read this image. Try another image.");
+img.src=e.target.result;
+};
+reader.readAsDataURL(file);
+});
+
+function calculatePrice(){
+let c=Number(document.getElementById("cost").value),p=Number(document.getElementById("price").value);
+if(c<=0){document.getElementById("priceInfo").textContent="Enter production cost.";return}
+let min=Math.round(c*1.2),max=Math.round(c*1.5),suggest=Math.round(c*1.35);
+if(!p){document.getElementById("price").value=suggest;p=suggest}
+document.getElementById("priceInfo").innerHTML=`Suggested price: <b>${money(suggest)}</b><br>Suggested range: ${money(min)} - ${money(max)}<br>Your selling price: ${money(p)}<br><small>Demo estimate, not live market pricing.</small>`;
+}
+function generateDescription(){
+let n=document.getElementById("name").value.trim();if(!n){alert("Enter product name first.");return}
+let m=document.getElementById("material").value||"quality materials";
+let c=document.getElementById("category").value;
+let voice=document.getElementById("voiceText").value;
+let lang=document.getElementById("listingLanguage").value;
+let text={
+en:`${n} is a beautiful handmade ${c.toLowerCase()} product made with ${m}. ${voice} It showcases Indian craftsmanship and traditional art.`,
+hi:`${n} एक सुंदर हस्तनिर्मित ${c} उत्पाद है। इसे ${m} से बनाया गया है। ${voice} यह भारतीय कारीगरी और पारंपरिक कला को दर्शाता है।`,
+gu:`${n} એક સુંદર હાથથી બનાવેલી ${c} વસ્તુ છે. તે ${m} માંથી બનાવવામાં આવી છે. ${voice} આ ભારતીય કારીગરી અને પરંપરાગત કળા દર્શાવે છે.`
+};
+document.getElementById("description").value=text[lang];
+document.getElementById("tags").value=[c,m,"Handmade","Indian Craft"].join(", ");
+}
+
+// Voice typing through supported browsers
+function startVoice(){
+let Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Speech){alert("Voice input is not supported in this browser. Try Chrome.");return}
+let r=new Speech();r.lang=document.getElementById("voiceLanguage").value;
+r.onresult=e=>document.getElementById("voiceText").value=e.results[0][0].transcript;
+r.onerror=()=>alert("Microphone permission or voice recognition error.");
+r.start();
+}
+
+document.getElementById("productForm").addEventListener("submit",e=>{
+e.preventDefault();
+if(!document.getElementById("approve").checked){alert("Please approve the product listing.");return}
+let cost=Number(document.getElementById("cost").value);
+if(cost<=0){alert("Enter a valid production cost.");return}
+let old=products.find(p=>p.id===editingId);
+let p={
+id:editingId||Date.now(),
+name:document.getElementById("name").value.trim(),
+category:document.getElementById("category").value,
+material:document.getElementById("material").value,
+artisan:document.getElementById("artisan").value||profile.name||"Local Artisan",
+location:document.getElementById("location").value||profile.location||"Gujarat",
+stock:Number(document.getElementById("stock").value||0),
+cost,price:Number(document.getElementById("price").value||cost*1.35),
+image:uploadedImage||old?.image||"",
+description:document.getElementById("description").value,
+tags:document.getElementById("tags").value,
+approved:true
+};
+if(editingId)products=products.map(x=>x.id===editingId?p:x);else products.unshift(p);
+saveData();resetForm();renderAll();
+document.getElementById("formMessage").innerHTML="<div class='success'>Product saved successfully!</div>";
+});
+
+function resetForm(){
+document.getElementById("productForm").reset();
+document.getElementById("preview").style.display="none";
+uploadedImage="";editingId=null;
+document.getElementById("priceInfo").textContent="Enter production cost to see a suggested selling price.";
+}
+function editProduct(id){
+let p=products.find(x=>x.id===id);if(!p)return;
+editingId=id;uploadedImage=p.image||"";
+for(let [id,val] of Object.entries({name:p.name,category:p.category,material:p.material,artisan:p.artisan,location:p.location,stock:p.stock,cost:p.cost,price:p.price,description:p.description,tags:p.tags}))document.getElementById(id).value=val??"";
+document.getElementById("approve").checked=p.approved;
+if(p.image){document.getElementById("preview").src=p.image;document.getElementById("preview").style.display="block"}
+showPage("create");
+}
+function deleteProduct(id){
+if(!confirm("Delete this product?"))return;
+products=products.filter(p=>p.id!==id);saveData();renderAll();
+}
+
+function openEnquiry(id){document.getElementById("enquiryId").value=id;document.getElementById("enquiryModal").classList.add("open")}
+function closeEnquiry(){document.getElementById("enquiryModal").classList.remove("open")}
+document.getElementById("enquiryForm").addEventListener("submit",e=>{
+e.preventDefault();let p=products.find(x=>x.id===Number(document.getElementById("enquiryId").value));
+if(!p)return;
+enquiries.unshift({buyer:document.getElementById("buyerName").value,contact:document.getElementById("buyerContact").value,product:p.name,message:document.getElementById("buyerMessage").value,date:new Date().toLocaleDateString("en-IN")});
+saveData();e.target.reset();closeEnquiry();renderAll();alert("Enquiry saved!");
+});
+
+document.getElementById("profileForm").addEventListener("submit",e=>{
+e.preventDefault();
+profile={name:document.getElementById("profileName").value,phone:document.getElementById("profilePhone").value,location:document.getElementById("profileLocation").value,craft:document.getElementById("profileCraft").value};
+localStorage.setItem("km_profile",JSON.stringify(profile));
+document.getElementById("profileMessage").innerHTML="<div class='success'>Profile saved successfully!</div>";
+});
+
+// UI LANGUAGE CHANGE
+const translations={
+en:{welcome:"Welcome to KalaMitra AI",heading:["Dashboard","Create Listing","My Products","Marketplace","Enquiries","Artisan Profile"],stats:["Total Products","Buyer Enquiries","Potential Sales Value","Approved Listings"]},
+hi:{welcome:"KalaMitra AI में आपका स्वागत है",heading:["डैशबोर्ड","उत्पाद जोड़ें","मेरे उत्पाद","बाज़ार","पूछताछ","कारीगर प्रोफाइल"],stats:["कुल उत्पाद","खरीदार पूछताछ","संभावित बिक्री मूल्य","स्वीकृत उत्पाद"]},
+gu:{welcome:"KalaMitra AI માં આપનું સ્વાગત છે",heading:["ડેશબોર્ડ","ઉત્પાદન ઉમેરો","મારા ઉત્પાદનો","બજાર","પૂછપરછ","કારીગર પ્રોફાઇલ"],stats:["કુલ ઉત્પાદનો","ખરીદદાર પૂછપરછ","સંભવિત વેચાણ મૂલ્ય","મંજૂર ઉત્પાદનો"]}
+};
+function changeLanguage(){
+let lang=document.getElementById("language").value,t=translations[lang];
+document.getElementById("welcome").textContent=t.welcome;
+document.getElementById("s1").textContent=t.stats[0];
+document.getElementById("s2").textContent=t.stats[1];
+document.getElementById("s3").textContent=t.stats[2];
+document.getElementById("s4").textContent=t.stats[3];
+document.querySelectorAll(".nav").forEach((n,i)=>n.textContent=n.dataset[lang]);
+document.getElementById("heading").textContent=t.heading[["dashboard","create","products","market","enquiries","profile"].indexOf(document.querySelector(".page.active").id)];
+document.getElementById("listingLanguage").value=lang;
+document.getElementById("voiceLanguage").value=lang==="hi"?"hi-IN":lang==="gu"?"gu-IN":"en-IN";
+}
+
+if(profile.name)document.getElementById("profileName").value=profile.name;
+if(profile.phone)document.getElementById("profilePhone").value=profile.phone;
+if(profile.location)document.getElementById("profileLocation").value=profile.location;
+if(profile.craft)document.getElementById("profileCraft").value=profile.craft;
+renderAll();
+</script>
+</body>
+</html>
